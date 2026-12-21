@@ -1,0 +1,9 @@
+_build_check.js
+_pelican_tmp.html
+__pycache__/
+run*/
+qa/run*/
+qa1080_run*/
+smoke*/
+*.out
+*.log
