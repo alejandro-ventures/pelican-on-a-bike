@@ -13,7 +13,7 @@ Built and improved through a **local-model + agent loop**: a 12-module source tr
 | run12 | 132,011 | Astra PASS 4.6 / 4.5 / 4.5 / 4.5 / 4.5 · Sol changes requested | QA stopped; unpublished |
 | **run25** (this repo) | 149,610 | Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2 · R-final 4.7 / 4.6 / 4.6 / 4.4 / 4.2 | QA-A PASS (0 errors, 6.2 ms median, 109.5 mean fps); **one open MUST** — t10 bank patch x170–230 y375–445 |
 
-Scores are 1–5 reviewer judgments (character / lighting / detail / composition / motion); blockiness = 5 − severity. The run25 open MUST is a smooth bank patch at t10 (sub-box std 7.4 vs target 12; green 2.8% vs 10%). See the article for the full story.
+Scores are 1–5 reviewer judgments (character / lighting / detail / composition / motion); blockiness = 5 − severity. The run25 open MUST is a smooth bank patch at t10 (sub-box std 7.4 vs target 12; green 2.8% vs 10%). Project page (live builds, scores and the full write-up under **Blog:**): https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html
 
 ## Build
 
@@ -63,6 +63,11 @@ pelican.html        built scene (149,610 bytes, sha256 45ACF727763B…)
 ## Limits
 
 One scene, one rubric; reviewer scores are judgments, not objective benchmarks; the original benchmark prompt is unpublished. Do not read this as "local models beat frontier models" or "one-shot works" — the point is the loop.
+
+## Links
+
+- Project page, live builds and the write-up (Blog): https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html
+- Repository: https://github.com/alejandro-ventures/pelican-on-a-bike
 
 ## License
 
