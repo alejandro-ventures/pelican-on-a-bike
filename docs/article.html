@@ -29,8 +29,8 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="top"><a href="index.html">&larr; project page</a> · draft v6 preview (not published)</p>
-  <div class="draftnote">This is the v6 article draft rendered from <code>drafts/article/article-draft-v1.md</code> — for review. Wording and numbers can still change.</div>
+  <p class="top"><a href="index.html">&larr; project page</a></p>
+  <div class="draftnote">Draft v6 — wording and numbers may still change.</div>
   <article class="markdown-body">
 <h1>The Pelican Test: how a local-model loop keeps getting better</h1>
 <p>Can a local-model loop take a rough voxel scene and keep making it better? I ran that question for one day: generation on local models on my own hardware, plus two cloud reviewers (GPT-6.3 Astra, who also led the Round 2 session, and GPT-6.2 Sol). I kept the run folders. Here is what improved, what I'd repeat, and why I'm calling the current build good enough for now.</p>
@@ -166,7 +166,7 @@
 </ol>
 <h2>Limits and what's next</h2>
 <p>This is one scene, model-judged scores (the gate tightened during the day: 9 binary criteria for the baseline; ≥4/5 per category for run7; Round 3 plan: zero MUST, detail and lighting ≥4.5, world blockiness severity ≤1, day S ≥128, R−B ≥+52; run25 reviewers flagged three criteria below 4.5 each — Astra: composition 4.4, provisional motion 4.2, world blockiness 4.1; R-final: composition 4.4, motion 4.2, world blockiness 4.0, where blockiness quality = 5 − severity); the exact prompts used in the original 3D pelican tests are not public, and reviewer scores are judgments, not measurements. Next: the t10 bank patch and the two below-bar scores — a next pass, not a blocker.</p>
-<p>Links (planned — not live yet): <a href="https://demos.alejandrorodriguez.ai/pelican-on-a-bike/" rel="nofollow">https://demos.alejandrorodriguez.ai/pelican-on-a-bike/</a> · <a href="https://github.com/alejandro-ventures/pelican-on-a-bike">https://github.com/alejandro-ventures/pelican-on-a-bike</a> · archive manifest.</p>
+<p>Links: <a href="https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html" rel="nofollow">https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html</a> · <a href="https://github.com/alejandro-ventures/pelican-on-a-bike">https://github.com/alejandro-ventures/pelican-on-a-bike</a> · archive manifest.</p>
 <hr>
 <p><em>How this was made: DeepSeek-V4.1-Flash (local, 4× DGX Spark) generated; Muse Glimmer 1.5 30B (local, RTX 5090) gave the second opinion; cloud reviewers GPT-6.3 Astra (also led the Round 2 session) and GPT-6.2 Sol scored the frames. Human direction by Alejandro Rodriguez.</em></p>
   </article>
