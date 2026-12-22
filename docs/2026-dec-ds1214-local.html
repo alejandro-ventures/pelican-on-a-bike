@@ -51,7 +51,7 @@ button{font:inherit}
 .nav a.nav-signal{color:var(--signal)}
 .eyebrow{display:flex;align-items:center;gap:.7rem;font:500 .68rem/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--signal);flex:none}
-.hero{padding-block:clamp(2.6rem,6vw,4.6rem) clamp(2rem,4vw,3rem);max-width:var(--max)}
+.hero{padding-block:clamp(2.6rem,6vw,4.6rem) clamp(1.2rem,2vw,1.8rem);max-width:var(--max)}
 h1{font-size:clamp(1.9rem,4.8vw,3.3rem);font-weight:700;line-height:1.04;letter-spacing:-.045em;max-width:24ch;margin:0 0 1.15rem}
 h1 .quiet{color:var(--graphite);display:block}
 .lead{font-size:clamp(1rem,.96rem + .28vw,1.14rem);line-height:1.62;color:var(--graphite);max-width:62ch;margin:0 0 1.7rem}
@@ -71,12 +71,15 @@ h1 .quiet{color:var(--graphite);display:block}
 .viewer-name{display:flex;align-items:center;gap:.55rem;color:var(--ink);min-width:0}
 .viewer-note{border:1px solid var(--line);padding:.12rem .35rem;font-size:.54rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .viewer-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);background:rgba(255,255,255,.4)}
-.viewer-tabs button{min-width:0;min-height:50px;padding:.5rem .45rem;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:500 .61rem/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:background .18s,color .18s}
+.viewer-tabs button{min-width:0;min-height:58px;padding:.55rem .5rem;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:500 .7rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:.5rem;text-align:left;transition:background .18s,color .18s}
 .viewer-tabs button:last-child{border-right:0}
-.viewer-tabs button span{color:var(--line-2);font-weight:500}
+.viewer-tabs .tnum{color:var(--line-2);font-weight:500;flex:none}
+.viewer-tabs .tlabel{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;min-width:0}
+.viewer-tabs .tlabel small{font-size:.64rem;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.viewer-tabs button[aria-pressed="true"] .tnum{color:var(--night-signal)}
 .viewer-tabs button:hover{color:var(--ink);background:rgba(21,23,26,.03)}
 .viewer-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.viewer-tabs button[aria-pressed="true"] span{color:var(--night-signal)}
+.viewer-tabs button[aria-pressed="true"] .tlabel small{color:var(--night-signal)}
 .frame{background:#000}
 iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .viewer-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:1rem;padding:.9rem 1rem 1rem;border-top:1px solid var(--line);background:var(--paper)}
@@ -98,7 +101,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono
 .card p{margin:0;font-size:.9rem;line-height:1.55;color:var(--graphite)}
 code{font-family:var(--mono);font-size:.8em;color:var(--signal);background:var(--paper-2);padding:.08em .32em;border-radius:3px}
 .method{background:var(--paper-2);border-block:1px solid var(--line);padding-block:clamp(2.4rem,5vw,3.6rem);margin-top:1.4rem}
-.method p{font-size:.95rem;line-height:1.62;color:var(--graphite);max-width:88ch}
+.method p{font-size:.95rem;line-height:1.62;color:var(--graphite);max-width:76ch}
 .blog{padding-block:clamp(2.8rem,6vw,4.6rem)}
 .blog-shell{max-width:860px}
 .blog .eyebrow{font-size:.72rem;color:var(--signal)}
@@ -132,7 +135,7 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
   .viewer-foot{grid-template-columns:1fr}
   .brand-sub{display:none}
 }
-@media(max-width:600px){.nav a{font-size:.6rem}.article-body h1{font-size:1.5rem}}
+@media(max-width:600px){.nav a{font-size:.75rem;min-height:44px;display:inline-flex;align-items:center;padding:.3rem .1rem}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.hero-actions .btn-primary{grid-column:1 / -1}.article-body h1{font-size:1.5rem}.viewer-tabs button{font-size:.7rem;min-height:62px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.001ms!important}}
 </style>
 </head>
@@ -182,10 +185,10 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
         <span>One scene · four builds</span>
       </div>
       <div class="viewer-tabs" id="pickers" role="group" aria-label="Choose a build">
-        <button type="button" data-build="run4-baseline" aria-pressed="false"><span>01</span>run4 baseline · 34,149 B</button>
-        <button type="button" data-build="run7" aria-pressed="true"><span>02</span>run7 · PASS · 73,305 B</button>
-        <button type="button" data-build="run12" aria-pressed="false"><span>03</span>run12 · Astra PASS / Sol changes · 132,011 B</button>
-        <button type="button" data-build="run25" aria-pressed="false"><span>04</span>run25 · latest fork, 1 open MUST · 149,610 B</button>
+        <button type="button" data-build="run4-baseline" aria-pressed="false"><span class="tnum">01</span><span class="tlabel">run4 baseline<small>34,149 B</small></span></button>
+        <button type="button" data-build="run7" aria-pressed="true"><span class="tnum">02</span><span class="tlabel">run7 · PASS<small>73,305 B</small></span></button>
+        <button type="button" data-build="run12" aria-pressed="false"><span class="tnum">03</span><span class="tlabel">run12 · Astra PASS / Sol changes<small>132,011 B</small></span></button>
+        <button type="button" data-build="run25" aria-pressed="false"><span class="tnum">04</span><span class="tlabel">run25 · latest fork, 1 open MUST<small>149,610 B</small></span></button>
       </div>
       <div class="frame"><iframe id="demo" src="demo/run7/pelican.html" title="Pelican on a Bike live scene" loading="lazy" allow="autoplay"></iframe></div>
       <figcaption class="viewer-foot">
@@ -236,7 +239,8 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
     <div class="shell">
       <p class="eyebrow">Method</p>
       <h2>How the loop works</h2>
-      <p>Generation: <b>DeepSeek-V4.1-Flash</b> local on 4× DGX Spark (Heavy-3). Second opinion: <b>Muse Glimmer 1.5 30B</b> local on RTX 5090. Reviewers: <b>GPT-6.3 Astra</b> (also led the Round 2 session) and <b>GPT-6.2 Sol</b>, cloud models. Independent roles: QA-A (technical), QA-B (visual blockiness), R1/R2/R-final. Every build is hash-pinned; the source tree rebuilds byte-identical (<code>python build.py</code> → 149,610 B, sha256 <code>45ACF727763B…</code>).</p>
+      <p>Generation: <b>DeepSeek-V4.1-Flash</b> local on 4× DGX Spark (Heavy-3). Second opinion: <b>Muse Glimmer 1.5 30B</b> local on RTX 5090.</p>
+      <p>Reviewers: <b>GPT-6.3 Astra</b> (also led the Round 2 session) and <b>GPT-6.2 Sol</b>, cloud models. Independent roles: QA-A (technical), QA-B (visual blockiness), R1/R2/R-final. Every build is hash-pinned; the source tree rebuilds byte-identical (<code>python build.py</code> → 149,610 B, sha256 <code>45ACF727763B…</code>).</p>
       <p>One scene, model-judged scores; the original 3D pelican-test prompt is not public, so numbers are not comparable across testers. Not a claim that local models beat anything, and not a claim that one shot works — the point is the loop.</p>
     </div>
   </section>
