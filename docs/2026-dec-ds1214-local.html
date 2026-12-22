@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelican on a Bike — The Last Ferry Home</title>
+<meta name="description" content="A local-model loop, 25 numbered builds, one open MUST: an interactive Three.js voxel scene in one HTML file.">
+<meta property="og:title" content="Pelican on a Bike — The Last Ferry Home">
+<meta property="og:description" content="A local-model loop, 25 numbered builds, one open MUST: an interactive Three.js voxel scene in one HTML file.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0d1220;--ink:#fff1d6;--gold:#ffe3a0;--teal:#117b80;--line:rgba(255,227,160,.22);--muted:#b9ab93}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:clamp(26px,5vw,44px);letter-spacing:.03em;color:var(--gold);margin:0 0 6px}
+  .sub{color:#ffd9b0;font-size:15px;margin:0 0 16px}
+  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#ffb783;margin:34px 0 10px}
+  p{font-size:14px;color:#e9dcc4;max-width:80ch}
+  a{color:var(--gold)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  a.btn,button.btn{display:inline-block;padding:10px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.02em;background:var(--teal);color:var(--ink);border:1px solid var(--line);cursor:pointer;font-family:inherit}
+  a.btn.alt,button.btn.alt{background:rgba(255,227,160,.10);color:var(--gold)}
+  button.btn[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
+  .frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  img.plain{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+  .meta{font-size:12px;color:var(--muted);margin:8px 0 0}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:rgba(255,227,160,.07);color:var(--gold);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--gold);background:rgba(255,227,160,.07)}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,227,160,.03)}
+  .card b{color:var(--gold)}
+  code{font-size:12px;color:#ffd9b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pelican on a Bike</h1>
+  <p class="sub"><b>The Last Ferry Home</b> — a local-model loop, 25 numbered builds, one open MUST. An interactive Three.js r160 voxel scene in one HTML file: 48 s loop, 24 h light cycle, six camera setups.</p>
+
+  <div class="row" id="pickers">
+    <button class="btn alt" data-build="run4-baseline" aria-pressed="false">run4 baseline · 34,149 B</button>
+    <button class="btn" data-build="run7" aria-pressed="true">run7 · PASS · 73,305 B</button>
+    <button class="btn alt" data-build="run12" aria-pressed="false">run12 · Astra PASS / Sol changes · 132,011 B</button>
+    <button class="btn alt" data-build="run25" aria-pressed="false">run25 · latest fork, 1 open MUST · 149,610 B</button>
+  </div>
+
+  <div class="frame"><iframe id="demo" src="demo/run7/pelican.html" title="Pelican on a Bike live scene" loading="lazy" allow="autoplay"></iframe></div>
+  <p class="meta" id="demometa">run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2); the build published to the original share gallery. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p.</p>
+  <div class="row">
+    <a class="btn" id="openfull" href="demo/run7/pelican.html" target="_blank" rel="noopener">Open full screen</a>
+    <a class="btn alt" href="media/run7/review-video.mp4" target="_blank" rel="noopener">run7 50 s capture</a>
+    <a class="btn alt" href="media/run25/review-video.mp4" target="_blank" rel="noopener">run25 50 s capture</a>
+    <a class="btn alt" href="media/run25/contact-sheet.png" target="_blank" rel="noopener">run25 contact sheet</a>
+  </div>
+
+  <h2>Status of the builds</h2>
+  <table>
+    <tr><th>Build</th><th>Bytes</th><th>Reviewer verdict</th><th>Notes</th></tr>
+    <tr><td>run4 baseline</td><td class="num">34,149</td><td>7/9 binary criteria (3, 9 FAIL)</td><td>before-state</td></tr>
+    <tr><td><b>run7</b></td><td class="num">73,305</td><td><span class="tag">PASS</span> Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2</td><td>published build; 0 errors; 6.1 ms median @720p; 9.6 ms @1080p (~104 fps); loop seam Δ0.06 / Δ0.20</td></tr>
+    <tr><td>run12</td><td class="num">132,011</td><td>Astra PASS 4.6 / 4.5 / 4.5 / 4.5 / 4.5 · Sol changes requested</td><td>QA stopped; unpublished</td></tr>
+    <tr><td><b>run25</b></td><td class="num">149,610</td><td>Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2 · R-final 4.7 / 4.6 / 4.6 / 4.4 / 4.2</td><td>QA-A PASS: 0 errors, 6.2 ms median, 109.5 mean fps, 118 calls / 977,740 tris; <b>one open MUST</b> — t10 bank patch x170–230 y375–445 (std 7.4 vs 12; green 2.8% vs 10%); not published</td></tr>
+  </table>
+  <p class="meta">Scores are reviewer judgments (1–5: character, lighting, detail, composition, motion). Residual blockiness severity 0–5 (lower is better; gate ≤1; later tables show quality = 5 − severity). The gate tightened during the day: 9 binary criteria for the baseline, ≥4/5 per category for run7, ≥4.5 in Round 3.</p>
+
+  <h2>What changed</h2>
+  <div class="grid">
+    <div class="card"><b>run4 → run7</b><br>10-file <code>src/</code> + <code>build.py</code>; voxel cells 1/32 and 1/64; face culling, baked AO. Run7 PASS.</div>
+    <div class="card"><b>run7 → run12</b><br>12 modules; smooth hulls with micro-voxel grain. Astra PASS; Sol requested changes; QA stopped.</div>
+    <div class="card"><b>run12 → run25</b><br>4-worker swarm (flora, island, village, stage) + QA-A/QA-B, R1/R2/R-final, Astra checkpoints, local Muse Glimmer 1.5 second opinion. Stairs + daylight MUSTs closed by run24; t10 bank MUST narrowed, not closed.</div>
+  </div>
+
+  <h2>Method</h2>
+  <p>Generation: <b>DeepSeek-V4.1-Flash</b> local on 4× DGX Spark (Heavy-3). Second opinion: <b>Muse Glimmer 1.5 30B</b> local on RTX 5090. Reviewers: <b>GPT-6.3 Astra</b> (also led the Round 2 session) and <b>GPT-6.2 Sol</b>, cloud models. Independent roles: QA-A (technical), QA-B (visual blockiness), R1/R2/R-final. Every build is hash-pinned; the source tree rebuilds byte-identical (<code>python build.py</code> → 149,610 B, sha256 <code>45ACF727763B…</code>).</p>
+  <p>One scene, model-judged scores; the original 3D pelican-test prompt is not public, so numbers are not comparable across testers. Not a claim that local models beat anything, and not a claim that one shot works — the point is the loop.</p>
+
+  <h2>Links</h2>
+  <div class="row">
+    <a class="btn" href="article.html">Read the full article</a>
+    <a class="btn alt" href="https://github.com/alejandro-ventures/pelican-on-a-bike" target="_blank" rel="noopener">Source on GitHub (MIT)</a>
+    <a class="btn alt" href="manifest.txt">Archive manifest</a>
+  </div>
+
+  <div class="foot">Built by <a href="https://alejandrorodriguez.ai" target="_blank" rel="noopener">Alejandro Rodriguez</a> · 10+ years regulated industry experience (operations, QA, regulatory) · local home AI lab · code MIT · Three.js r160 MIT · no tracking.</div>
+</div>
+
+<script>
+(function(){
+  var meta = {
+    "run4-baseline": {src:"demo/run4-baseline/pelican.run4.html", text:"run4 baseline — 34,149 B; 7/9 binary criteria (criteria 3 and 9 FAIL). The before-state."},
+    "run7": {src:"demo/run7/pelican.html", text:"run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2); the build published to the original share gallery. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p."},
+    "run12": {src:"demo/run12/pelican.html", text:"run12 — Astra PASS 4.6 / 4.5 / 4.5 / 4.5 / 4.5; Sol changes requested (lighting 4.4, detail 4.4, world blockiness 1.2); QA stopped; unpublished."},
+    "run25": {src:"demo/run25/pelican.html", text:"run25 — latest fork, 149,610 B. Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2; QA-A PASS (0 errors, 6.2 ms median, 109.5 mean fps, 118 calls / 977,740 tris); one open MUST at t10 x170–230 y375–445 (std 7.4 vs 12, green 2.8% vs 10%); not published."}
+  };
+  var frame = document.getElementById("demo");
+  var dm = document.getElementById("demometa");
+  var open = document.getElementById("openfull");
+  var buttons = document.querySelectorAll("#pickers button");
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-build");
+      frame.src = meta[k].src;
+      dm.textContent = meta[k].text;
+      open.href = meta[k].src;
+      buttons.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
