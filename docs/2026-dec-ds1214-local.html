@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Pelican on a Bike — The Last Ferry Home | Alejandro Rodriguez</title>
-<meta name="description" content="A local-model loop, 25 numbered builds, one open MUST: an interactive Three.js voxel scene in one HTML file. Live builds, scores and the full write-up.">
+<meta name="description" content="I gave a local model one job: build a Three.js voxel scene of a pelican on a bike. 25 numbered builds later, the current one is still not quite done. Try the live builds and read the write-up.">
 <meta property="og:title" content="Pelican on a Bike — The Last Ferry Home">
-<meta property="og:description" content="A local-model loop, 25 numbered builds, one open MUST: an interactive Three.js voxel scene in one HTML file.">
+<meta property="og:description" content="A local model, one scene, 25 numbered builds. The live versions and the write-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html">
 <link rel="canonical" href="https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html">
@@ -128,14 +128,40 @@ footer{margin-top:0;border-top:1px solid var(--night-line);padding-block:1.8rem 
 footer a{color:var(--night-muted);text-underline-offset:3px;text-decoration-color:var(--night-line)}
 footer a:hover{color:var(--night-signal);text-decoration-color:var(--night-signal)}
 footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-size:.78rem;line-height:1.6}
+
+/* visual pass (U4) */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.hero-copy{min-width:0}
+.hero-fig{margin:0;min-width:0}
+.hero-fig .shot{position:relative;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:#000}
+.hero-fig img{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero-fig{order:-1}}
+.shot-tag{position:absolute;top:.7rem;right:.7rem;display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .5rem;border:1px solid rgba(224,164,92,.55);border-radius:3px;background:rgba(20,22,25,.86);color:var(--night-ink);font:500 .66rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.shot-tag i{width:6px;height:6px;border-radius:50%;background:var(--night-signal);display:block}
+.hero-fig figcaption{margin:.55rem 0 0;font:500 .6rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero-fig figcaption a{color:var(--signal);text-underline-offset:3px}
+.card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);background:#000}
+.card-body{padding:.85rem 1.05rem 1.05rem}
+.card-body b{display:block;font:500 .68rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:.35rem}
+.card-body p{margin:0;font-size:.9rem;line-height:1.55;color:var(--graphite)}
+.status-media{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.2rem;margin:0 0 .8rem;font:500 .6rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.status-media a{color:var(--signal);text-underline-offset:3px}
+.loop-fig{margin:1.4rem 0 1.6rem}
+.loop-fig img{display:block;width:100%;max-width:760px;height:auto;border:1px solid var(--line-2);border-radius:var(--r);background:var(--night)}
+.loop-fig figcaption{margin:.55rem 0 0;font-size:.8rem;line-height:1.55;color:var(--muted);max-width:76ch}
+.loop-fig figcaption a{color:var(--signal)}
 @media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero{padding-block:clamp(2rem,6vw,3rem) 1rem}
   .viewer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .viewer-tabs button:nth-child(2){border-right:0}
   .viewer-tabs button:nth-child(1),.viewer-tabs button:nth-child(2){border-bottom:1px solid var(--line)}
   .viewer-foot{grid-template-columns:1fr}
   .brand-sub{display:none}
 }
-@media(max-width:600px){.nav a{font-size:.75rem;min-height:44px;display:inline-flex;align-items:center;padding:.3rem .1rem}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.hero-actions .btn-primary{grid-column:1 / -1}.article-body h1{font-size:1.5rem}.viewer-tabs button{font-size:.7rem;min-height:62px}}
+@media(max-width:600px){
+  .hero-fig figcaption{font-size:.58rem}.nav a{font-size:.75rem;min-height:44px;display:inline-flex;align-items:center;padding:.3rem .1rem}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.hero-actions .btn-primary{grid-column:1 / -1}.article-body h1{font-size:1.5rem}.viewer-tabs button{font-size:.7rem;min-height:62px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.001ms!important}}
 </style>
 </head>
@@ -146,7 +172,7 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
       <span class="brand-mark" aria-hidden="true">AR</span>
       <span class="brand-text">
         <span class="brand-name">Alejandro Rodriguez</span>
-        <span class="brand-sub">Local model lab / case study</span>
+        <span class="brand-sub">Local model lab / a day of experiments</span>
       </span>
     </a>
     <nav class="nav" aria-label="Primary">
@@ -161,40 +187,51 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
 
 <main id="top">
   <section class="hero shell">
-    <p class="eyebrow">Local model lab / case study</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Local model lab / a day of experiments</p>
     <h1>Pelican on a Bike <span class="quiet">The Last Ferry Home</span></h1>
-    <p class="lead">A local-model loop, 25 numbered builds, one open MUST. An interactive Three.js r160 voxel scene in one HTML file: 48 s loop, 24 h light cycle, six camera setups.</p>
+    <p class="lead">A local model built a Three.js r160 voxel scene of a pelican on a bike, then kept improving it. 25 numbered builds in one day. It is one HTML file: a 48 s loop, a 24 h light cycle and six camera setups. The current build still has one small open defect, noted below.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#builds">Open the live builds</a>
-      <a class="btn btn-ghost" href="#blog">Blog: The Pelican Test</a>
+      <a class="btn btn-primary" href="#builds">Try the live builds</a>
+      <a class="btn btn-ghost" href="#blog">Read the write-up</a>
       <a class="btn btn-ghost" href="https://github.com/alejandro-ventures/pelican-on-a-bike" target="_blank" rel="noopener">Source on GitHub (MIT)</a>
     </div>
-    <ul class="facts" aria-label="Facts">
+    <ul class="facts" aria-label="Key numbers">
       <li>25 numbered builds</li>
       <li>DeepSeek-V4.1-Flash</li>
       <li>4× DGX Spark</li>
       <li>One HTML file</li>
       <li>149,610 B</li>
     </ul>
+      </div>
+      <figure class="hero-fig">
+        <div class="shot">
+          <img src="media/run25/t0-1080.png" width="1920" height="1080" alt="Run 25 at t0: a white pelican with a red scarf rides a teal bicycle with a wicker basket past pines and a lamplit road on a green island at golden hour." fetchpriority="high" decoding="async">
+          <span class="shot-tag"><i aria-hidden="true"></i>run25 · t0 · not published</span>
+        </div>
+        <figcaption>run25 · 149,610 B · one open MUST · <a href="#builds">switch builds</a> · <a href="#blog">blog: The Pelican Test</a></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="shell section" id="builds" aria-label="Live builds">
     <figure class="viewer">
       <div class="viewer-head">
         <span class="viewer-name">Live build switcher <span class="viewer-note">Interactive</span></span>
-        <span>One scene · four builds</span>
+        <span>Same scene, four builds</span>
       </div>
       <div class="viewer-tabs" id="pickers" role="group" aria-label="Choose a build">
-        <button type="button" data-build="run4-baseline" aria-pressed="false"><span class="tnum">01</span><span class="tlabel">run4 baseline<small>34,149 B</small></span></button>
+        <button type="button" data-build="run4-baseline" aria-pressed="false"><span class="tnum">01</span><span class="tlabel">run4 · where it started<small>34,149 B</small></span></button>
         <button type="button" data-build="run7" aria-pressed="true"><span class="tnum">02</span><span class="tlabel">run7 · PASS<small>73,305 B</small></span></button>
-        <button type="button" data-build="run12" aria-pressed="false"><span class="tnum">03</span><span class="tlabel">run12 · Astra PASS / Sol changes<small>132,011 B</small></span></button>
-        <button type="button" data-build="run25" aria-pressed="false"><span class="tnum">04</span><span class="tlabel">run25 · latest fork, 1 open MUST<small>149,610 B</small></span></button>
+        <button type="button" data-build="run12" aria-pressed="false"><span class="tnum">03</span><span class="tlabel">run12 · one reviewer passed it, one didn't<small>132,011 B</small></span></button>
+        <button type="button" data-build="run25" aria-pressed="false"><span class="tnum">04</span><span class="tlabel">run25 · the current build, 1 open MUST<small>149,610 B</small></span></button>
       </div>
       <div class="frame"><iframe id="demo" src="demo/run7/pelican.html" title="Pelican on a Bike live scene" loading="lazy" allow="autoplay"></iframe></div>
       <figcaption class="viewer-foot">
         <div>
           <p class="viewer-kicker">Build note</p>
-          <p class="viewer-caption" id="demometa">run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2); the build published to the original share gallery. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p.</p>
+          <p class="viewer-caption" id="demometa">run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2). The first build I published. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p.</p>
         </div>
         <a class="btn btn-ghost" id="openfull" href="demo/run7/pelican.html" target="_blank" rel="noopener">Open full screen</a>
       </figcaption>
@@ -209,13 +246,15 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
   </section>
 
   <section class="shell section" id="status" aria-label="Status of the builds">
-    <p class="eyebrow">Evidence</p>
+    <p class="eyebrow">What the reviewers said</p>
     <h2>Status of the builds</h2>
+    <p class="status-media"><span>t0, same camera, run4 → run25</span><a href="media/compare/loop-2x2.png" target="_blank" rel="noopener">2×2 comparison (1280×720)</a><a href="media/run25/contact-sheet.png" target="_blank" rel="noopener">run25 contact sheet</a><a href="media/run25/t0-1080.png" target="_blank" rel="noopener">run25 t0 (1920×1080)</a></p>
+    <p class="note">Four builds, shown in the order they were made. run7 passed and was the first one I published. run12 split the two reviewers. run25 is the current build: it passes QA, has one small open MUST, and is not published yet.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Build</th><th>Bytes</th><th>Reviewer verdict</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>run4 baseline</td><td class="num">34,149</td><td>7/9 binary criteria (3, 9 FAIL)</td><td>before-state</td></tr>
+          <tr><td>run4 · where it started</td><td class="num">34,149</td><td>7/9 binary criteria (3, 9 FAIL)</td><td>before-state</td></tr>
           <tr><td><b>run7</b></td><td class="num">73,305</td><td><span class="tag tag-pass">PASS</span> Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2</td><td>published build; 0 errors; 6.1 ms median @720p; 9.6 ms @1080p (~104 fps); loop seam Δ0.06 / Δ0.20</td></tr>
           <tr><td>run12</td><td class="num">132,011</td><td>Astra PASS 4.6 / 4.5 / 4.5 / 4.5 / 4.5 · Sol changes requested</td><td>QA stopped; unpublished</td></tr>
           <tr><td><b>run25</b></td><td class="num">149,610</td><td>Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2 · R-final 4.7 / 4.6 / 4.6 / 4.4 / 4.2</td><td>QA-A PASS: 0 errors, 6.2 ms median, 109.5 mean fps, 118 calls / 977,740 tris; <b>one open MUST</b> — t10 bank patch x170–230 y375–445 (std 7.4 vs 12; green 2.8% vs 10%); not published</td></tr>
@@ -226,12 +265,13 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
   </section>
 
   <section class="shell section" id="changed" aria-label="What changed">
-    <p class="eyebrow">Between builds</p>
+    <p class="eyebrow">Build by build</p>
     <h2>What changed</h2>
+    <p class="note">Between the four builds I showed above, three rounds of work happened. Each card is one jump, and the numbers come from the run logs.</p>
     <div class="grid">
-      <div class="card"><b>run4 → run7</b><p>10-file <code>src/</code> + <code>build.py</code>; voxel cells 1/32 and 1/64; face culling, baked AO. Run7 PASS.</p></div>
-      <div class="card"><b>run7 → run12</b><p>12 modules; smooth hulls with micro-voxel grain. Astra PASS; Sol requested changes; QA stopped.</p></div>
-      <div class="card"><b>run12 → run25</b><p>4-worker swarm (flora, island, village, stage) + QA-A/QA-B, R1/R2/R-final, Astra checkpoints, local Muse Glimmer 1.5 second opinion. Stairs + daylight MUSTs closed by run24; t10 bank MUST narrowed, not closed.</p></div>
+      <div class="card"><img src="media/compare/run4.png" width="640" height="360" loading="lazy" alt="run4 baseline at t0: blocky white pelican on a teal bike, coarse voxel banks and trees."><div class="card-body"><b>run4 → run7</b><p>I split the scene into 10 modules under <code>src/</code> and added a <code>build.py</code> that assembles them. Voxel cells went to 1/32 and 1/64. Face culling and baked AO came in. Run7 passed.</p></div></div>
+      <div class="card"><img src="media/compare/run7.png" width="640" height="360" loading="lazy" alt="run7 at t0: finer voxels, wicker basket, red scarf, same road and lampposts."><div class="card-body"><b>run7 → run12</b><p>12 modules, smooth hulls with micro-voxel grain. Astra passed it, Sol asked for changes, and independent QA stopped. It was never published.</p></div></div>
+      <div class="card"><img src="media/compare/run12.png" width="640" height="360" loading="lazy" alt="run12 at t0: smooth pelican and hulls, pines, flowers, peach clouds."><div class="card-body"><b>run12 → run25</b><p>Four workers on flora, island, village and stage, plus a lead on the core and rig. QA-A, QA-B, R1/R2/R-final, Astra checkpoints and a local Muse Glimmer 1.5 second opinion. The stairs and daylight MUSTs were closed by run24. The t10 bank MUST got narrower, not closed.</p></div></div>
     </div>
   </section>
 
@@ -239,9 +279,13 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
     <div class="shell">
       <p class="eyebrow">Method</p>
       <h2>How the loop works</h2>
-      <p>Generation: <b>DeepSeek-V4.1-Flash</b> local on 4× DGX Spark (Heavy-3). Second opinion: <b>Muse Glimmer 1.5 30B</b> local on RTX 5090.</p>
-      <p>Reviewers: <b>GPT-6.3 Astra</b> (also led the Round 2 session) and <b>GPT-6.2 Sol</b>, cloud models. Independent roles: QA-A (technical), QA-B (visual blockiness), R1/R2/R-final. Every build is hash-pinned; the source tree rebuilds byte-identical (<code>python build.py</code> → 149,610 B, sha256 <code>45ACF727763B…</code>).</p>
-      <p>One scene, model-judged scores; the original 3D pelican-test prompt is not public, so numbers are not comparable across testers. Not a claim that local models beat anything, and not a claim that one shot works — the point is the loop.</p>
+      <figure class="loop-fig">
+        <img src="media/explain/loop-explainer.png" width="1600" height="760" loading="lazy" alt="How the loop works: run4 baseline (34,149 B, 7/9) → run7 (73,305 B, PASS) → run12 (132,011 B, Astra PASS / Sol changes requested) → run25 (149,610 B, one open MUST). Checked by QA-A/QA-B, GPT-6.3 Astra, GPT-6.2 Sol and a human gate.">
+        <figcaption>Who checks each build: QA-A/QA-B, visual reviewers, human gate. Scores are reviewer judgments; gates changed during the day. <a href="#status">Status table</a> · <a href="#blog">how it ran</a></figcaption>
+      </figure>
+      <p>Everything was generated on my own hardware. <b>DeepSeek-V4.1-Flash</b> ran local on 4× DGX Spark (Heavy-3). <b>Muse Glimmer 1.5 30B</b>, local on the RTX 5090, gave a second opinion.</p>
+      <p>The reviewers were <b>GPT-6.3 Astra</b> (who also led the Round 2 session) and <b>GPT-6.2 Sol</b>, both cloud models. QA-A (technical), QA-B (visual blockiness) and R1/R2/R-final sat in independent roles. Every build is hash-pinned. Rebuilding the source tree gives a byte-identical file: <code>python build.py</code> → 149,610 B, sha256 <code>45ACF727763B…</code>.</p>
+      <p>This is one scene, and the scores are model judgments. The original 3D pelican-test prompt is not public, so the numbers are not comparable across testers. I am not claiming that local models beat anything, or that one shot works. The point is the loop.</p>
     </div>
   </section>
 
@@ -250,22 +294,22 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
       <p class="eyebrow">Blog:</p>
       <article class="article-body">
 <h1>The Pelican Test: how a local-model loop keeps getting better</h1>
-<p>Can a local-model loop take a rough voxel scene and keep making it better? I ran that question for one day: generation on local models on my own hardware, plus two cloud reviewers (GPT-6.3 Astra, who also led the Round 2 session, and GPT-6.2 Sol). I kept the run folders. Here is what improved, what I'd repeat, and why I'm calling the current build good enough for now.</p>
+<p>Can a local model take a rough voxel scene and keep making it better? I spent one day on that question. Generation ran on local models on my own hardware. Two cloud reviewers checked the frames: GPT-6.3 Astra (who also led the Round 2 session) and GPT-6.2 Sol. I kept the run folders. Below is what improved, what I'd repeat, and why I'm calling the current build good enough for now.</p>
 <h2>The pelican test, briefly</h2>
-<p>Simon Willison's "pelican riding a bicycle" prompt (late 2024) became a small, stubborn benchmark: an SVG test that is easy to ask and hard to do well. Through 2025–2026 it grew 3D, Three.js and voxel variants, which is the version I worked on. A "silly" prompt earns its place because it checks several things at once: spatial reasoning, physical coherence, motion, and whether I am honest about the result. The exact prompts used in the original 3D pelican tests are not public, so numbers are not comparable across testers.</p>
+<p>Simon Willison's "pelican riding a bicycle" prompt (late 2024) became a small, stubborn benchmark. It is an SVG test: easy to ask, hard to do well. Through 2025–2026 it grew 3D, Three.js and voxel variants. That is the version I worked on. A "silly" prompt earns its place because it checks several things at once: spatial reasoning, physical coherence, motion, and whether I am honest about the result. The exact prompts used in the original 3D pelican tests are not public, so numbers are not comparable across testers.</p>
 <h2>Why the 3D version is hard</h2>
-<p>The target is one HTML file plus a pinned Three.js r160 file (no CDN): a modular voxel mesher with 1/32–1/64 cells, face culling and baked ambient occlusion, assembled from <code class="notranslate">src/*.js</code> by a build script. One seekable 48 s phase drives everything, with the design goal that t48 ≈ t0 and t50 ≈ t2 (run7 measured Δ0.06 and Δ0.20 luma), inside a 24 h lighting cycle whose HUD clock starts at 09:00. Six camera setups have to hold their framing. The pelican's feet are pinned to opposing pedals, wheels and crank turn whole numbers of times per lap, and the whole thing has a 60 fps at 1080p budget. Then independent QA samples stills, seeks, loop seams and console errors.</p>
+<p>The target is one HTML file plus a pinned Three.js r160 file (no CDN): a modular voxel mesher with 1/32–1/64 cells, face culling and baked ambient occlusion, assembled from <code class="notranslate">src/*.js</code> by a build script. One seekable 48 s phase drives everything, with the design goal that t48 ≈ t0 and t50 ≈ t2 (run7 measured Δ0.06 and Δ0.20 luma). It sits inside a 24 h lighting cycle whose HUD clock starts at 09:00. Six camera setups have to hold their framing. The pelican's feet are pinned to opposing pedals, wheels and crank turn whole numbers of times per lap, and the whole thing has a 60 fps at 1080p budget. Independent QA then samples stills, seeks, loop seams and console errors.</p>
 <p>That is a lot of constraints for one file. It is also why a rough first draft is normal.</p>
 <h2>Where I started</h2>
-<p>My before-state was run4: 34,149 bytes, scored 7/9 binary criteria (criteria 3 and 9 failing). A single unseeded one-shot from DeepSeek-V4.1-Flash on 4× DGX Spark Heavy-3 came in at 34,718 bytes and 2/9, 13,348 completion tokens in 288 s. The technical gate passed; the picture did not. One shot was never the plan after that.</p>
+<p>My before-state was run4: 34,149 bytes, scored 7/9 binary criteria (criteria 3 and 9 failing). A single unseeded one-shot from DeepSeek-V4.1-Flash on 4× DGX Spark Heavy-3 came in at 34,718 bytes and 2/9, 13,348 completion tokens in 288 s. The technical gate passed. The picture did not. One shot was never the plan after that.</p>
 <h2>Round 1 — run7, PASS</h2>
-<p>I split the scene into 10 modules under <code class="notranslate">src/</code> with a <code class="notranslate">build.py</code> assembler (12 modules from Round 2 on, when <code class="notranslate">flora.js</code> and <code class="notranslate">lighthouse-mill.js</code> were added), and moved the hero parts to 1/32 and 1/64 cells. Run7 passed GPT-6.3 Astra's visual review: character 4.3, lighting 4.1, detail 4.6, composition 4.2, motion 4.2, no MUST defects, 0 console errors — under the gate used at that point (≥4/5 in each category). QA measured 6.1 ms median at 720p (p95 12.1 ms) and 9.6 ms at 1080p (~104 fps), about 484k triangles and 475–670 draw calls. The loop seam held: Δ0.06 luma at t0/t48 and Δ0.20 at t2/t50. Run7 is the build I published to <code class="notranslate">share/</code>. My note on it: still too "Minecraft-like".</p>
+<p>I split the scene into 10 modules under <code class="notranslate">src/</code> with a <code class="notranslate">build.py</code> assembler. From Round 2 on it is 12 modules, when <code class="notranslate">flora.js</code> and <code class="notranslate">lighthouse-mill.js</code> were added. I moved the hero parts to 1/32 and 1/64 cells. Run7 passed GPT-6.3 Astra's visual review: character 4.3, lighting 4.1, detail 4.6, composition 4.2, motion 4.2, no MUST defects, 0 console errors. The gate at that point was ≥4/5 in each category. QA measured 6.1 ms median at 720p (p95 12.1 ms) and 9.6 ms at 1080p (~104 fps), about 484k triangles and 475–670 draw calls. The loop seam held: Δ0.06 luma at t0/t48 and Δ0.20 at t2/t50. Run7 is the build I published to <code class="notranslate">share/</code>. My note on it: still too "Minecraft-like".</p>
 <h2>Round 2 — runs 8–12, two reviewers disagree</h2>
-<p>Round 2 went for poster-smooth micro-voxel grain. Runs 8–11 failed QA or review. Run12 got an Astra PASS (4.6 / 4.5 / 4.5 / 4.5 / 4.5; blockiness severity 0.4 / 0.8) but GPT-6.2 Sol requested changes (lighting 4.4, detail 4.4, world blockiness severity 1.2), and independent QA was stopped. It stayed unpublished. Two reviewers on the same file, two verdicts — that disagreement is data, not noise.</p>
+<p>Round 2 went for poster-smooth micro-voxel grain. Runs 8–11 failed QA or review. Run12 got an Astra PASS (4.6 / 4.5 / 4.5 / 4.5 / 4.5; blockiness severity 0.4 / 0.8) but GPT-6.2 Sol requested changes (lighting 4.4, detail 4.4, world blockiness severity 1.2). Independent QA was stopped. It stayed unpublished. Two reviewers on the same file, two verdicts. That disagreement is data, not noise.</p>
 <h2>Round 3 — the swarm, runs 15–25</h2>
-<p>I did a manual visual check of run15 and called the vegetation "basic, not refined" and the house stairs "a bit butchered". A local second opinion from Muse Glimmer 1.5 30B (RTX 5090) was blunter: "no stairs exist — doors float over a hill". Astra's run15 review failed on three MUSTs (blocking defects named by a reviewer): ground layer, steep-bank pier, daylight saturation.</p>
-<p>So I ran a swarm: four workers on <code class="notranslate">flora.js</code>, <code class="notranslate">island.js</code>, <code class="notranslate">village.js</code>, <code class="notranslate">stage.js</code>, one lead on <code class="notranslate">core.js</code> and <code class="notranslate">rig.js</code>, all on local DeepSeek-V4.1-Flash, with cloud review checkpoints. Independent roles: QA-A (technical), QA-B (visual blockiness), R1/R2/R-final reviewers, Astra checkpoints, and the local Glimmer check. The human gate was explicit — no new build waves until I gave a verdict.</p>
-<p>Progress was not linear. Run16–17 still had MUSTs. Run18 closed the two MUSTs still open after run17 (pine silhouettes and steep-entrance stairs), leaving zero MUST — though composition 4.4 and motion 4.2 sat below the 4.5 floor, with QA-A at 96.01 fps at 1080p, 1.146M triangles, 306 calls. Runs 19–25 each carried one bank-cover MUST. By run24 the human stairs complaint was resolved and the daylight MUST was closed (day S 134.2–138.0 against a 148.6 target; R−B +67–71 against +72.6; 6.1 ms median at 720p, 76–83 fps at 1080p), while run24 still carried one bank-cover MUST. Run25 narrowed the last MUST to a 60×70 px box at the 10-second frame (t10) but did not close it: sub-box std (pixel luminance standard deviation) 7.4 against a target of 12, green (share of green pixels) 2.8% against 10%. QA-A passed with 0 console errors, 0 page errors and 0 failed requests, 6.2 ms median, p95 12.2 ms, 118 calls and 977,740 triangles in the run25 snapshot at 1280×720 (earlier runs: 306 calls, 1.15–1.28M tris).</p>
+<p>I did a manual visual check of run15. I called the vegetation "basic, not refined" and the house stairs "a bit butchered". A local second opinion from Muse Glimmer 1.5 30B (RTX 5090) was blunter: "no stairs exist — doors float over a hill". Astra's run15 review failed on three MUSTs (blocking defects named by a reviewer): ground layer, steep-bank pier, daylight saturation.</p>
+<p>So I ran a swarm. Four workers took <code class="notranslate">flora.js</code>, <code class="notranslate">island.js</code>, <code class="notranslate">village.js</code> and <code class="notranslate">stage.js</code>. One lead took <code class="notranslate">core.js</code> and <code class="notranslate">rig.js</code>. All of it ran on local DeepSeek-V4.1-Flash, with cloud review checkpoints. The independent roles were QA-A (technical), QA-B (visual blockiness), R1/R2/R-final reviewers, Astra checkpoints, and the local Glimmer check. The human gate was explicit: no new build waves until I gave a verdict.</p>
+<p>Progress was not linear. Run16–17 still had MUSTs. Run18 closed the two MUSTs still open after run17 (pine silhouettes and steep-entrance stairs), leaving zero MUST. Composition 4.4 and motion 4.2 still sat below the 4.5 floor, with QA-A at 96.01 fps at 1080p, 1.146M triangles, 306 calls. Runs 19–25 each carried one bank-cover MUST. By run24 the human stairs complaint was resolved and the daylight MUST was closed (day S 134.2–138.0 against a 148.6 target; R−B +67–71 against +72.6; 6.1 ms median at 720p, 76–83 fps at 1080p). Run24 still carried one bank-cover MUST. Run25 narrowed the last MUST to a 60×70 px box at the 10-second frame (t10) but did not close it: sub-box std (pixel luminance standard deviation) 7.4 against a target of 12, green (share of green pixels) 2.8% against 10%. QA-A passed with 0 console errors, 0 page errors and 0 failed requests, 6.2 ms median, p95 12.2 ms, 118 calls and 977,740 triangles in the run25 snapshot at 1280×720 (earlier runs: 306 calls, 1.15–1.28M tris).</p>
 <h2>What the numbers show</h2>
 <div class="table-wrap"><table role="table">
 <thead>
@@ -369,20 +413,20 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
 <li>Triangle count rose from ~484k (run7) to 977,740 (run25); the run25 QA snapshot recorded 118 calls, while earlier runs recorded 306.</li>
 </ul>
 <h2>Good enough at this stage</h2>
-<p>You can always go to infinity on a scene like this. Run25 is where I stop for now: 4.7 / 4.6 / 4.5 / 4.4 / 4.2, a 149,610-byte single file, 0 errors, 6.2 ms median at 720p. One small bank patch at t10 and two scores below the reviewers' 4.5 bar are logged for the next pass — not treated as a blocker. I'm calling this accepted at this stage: it met what I expected in quality for one day of work, and the loop is what got it there.</p>
+<p>You can always go to infinity on a scene like this. Run25 is where I stop for now: 4.7 / 4.6 / 4.5 / 4.4 / 4.2, a 149,610-byte single file, 0 errors, 6.2 ms median at 720p. One small bank patch at t10 and two scores below the reviewers' 4.5 bar are logged for the next pass. Not treated as a blocker. I'm calling this accepted at this stage. It met what I expected in quality for one day of work, and the loop is what got it there.</p>
 <h2>Why local matters</h2>
-<p>Everything was generated on hardware I own: DeepSeek-V4.1-Flash on 4× DGX Spark (Heavy-3), with Muse Glimmer 1.5 30B on the RTX 5090 as a local second opinion. The model lives on my premises, the data stays mine, and the same setup can be fine-tuned and retrained for specific purposes. A local home AI lab is not a toy version of the cloud — it is a different trade: you own the stack, you control the data, and the loop runs on your terms.</p>
+<p>Everything was generated on hardware I own: DeepSeek-V4.1-Flash on 4× DGX Spark (Heavy-3), with Muse Glimmer 1.5 30B on the RTX 5090 as a local second opinion. The model lives on my premises. The data stays mine. The same setup can be fine-tuned and retrained for specific purposes. A local home AI lab is a different trade, not a toy version of the cloud: you own the stack, you control the data, and the loop runs on your terms.</p>
 <h2>What I'd tell another practitioner</h2>
 <ol>
 <li><strong>One worker per module.</strong> A worker that owns one <code class="notranslate">src/*.js</code> file and nothing else produces a diff I can review.</li>
-<li><strong>Independent reviewers with numbers.</strong> QA-A, QA-B, R1/R2/R-final and Astra reported different measures (technical checks vs visual scores); the numbers (std, green %, day S, R−B, fps, calls) made verdicts checkable.</li>
+<li><strong>Independent reviewers with numbers.</strong> QA-A, QA-B, R1/R2/R-final and Astra reported different measures (technical checks vs visual scores). The numbers (std, green %, day S, R−B, fps, calls) made verdicts checkable.</li>
 <li><strong>Fix the weakest frame first.</strong> A recommendation: go after the weakest frame the reviewers flag, not the average.</li>
-<li><strong>Make targets measurable.</strong> "std ≥ 12, green ≥ 10%" is actionable; "more polished" is not.</li>
+<li><strong>Make targets measurable.</strong> "std ≥ 12, green ≥ 10%" is actionable. "More polished" is not.</li>
 <li><strong>Keep the hash of every run.</strong> The run folders are archived, with hash prefixes recorded for the documented builds.</li>
 <li><strong>Humans check the art.</strong> The stairs and vegetation calls came from looking at stills, not from scores.</li>
 </ol>
 <h2>Limits and what's next</h2>
-<p>This is one scene, model-judged scores (the gate tightened during the day: 9 binary criteria for the baseline; ≥4/5 per category for run7; Round 3 plan: zero MUST, detail and lighting ≥4.5, world blockiness severity ≤1, day S ≥128, R−B ≥+52; run25 reviewers flagged three criteria below 4.5 each — Astra: composition 4.4, provisional motion 4.2, world blockiness 4.1; R-final: composition 4.4, motion 4.2, world blockiness 4.0, where blockiness quality = 5 − severity); the exact prompts used in the original 3D pelican tests are not public, and reviewer scores are judgments, not measurements. Next: the t10 bank patch and the two below-bar scores — a next pass, not a blocker.</p>
+<p>This is one scene, with model-judged scores. The gate tightened during the day: 9 binary criteria for the baseline; ≥4/5 per category for run7; the Round 3 plan asked for zero MUST, detail and lighting ≥4.5, world blockiness severity ≤1, day S ≥128, R−B ≥+52. On run25 each reviewer flagged three criteria below 4.5 — Astra: composition 4.4, provisional motion 4.2, world blockiness 4.1; R-final: composition 4.4, motion 4.2, world blockiness 4.0 (blockiness quality = 5 − severity). The exact prompts used in the original 3D pelican tests are not public, and reviewer scores are judgments, not measurements. Next: the t10 bank patch and the two below-bar scores. A next pass, not a blocker.</p>
 <p>Links: <a href="https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html">https://demos.alejandrorodriguez.ai/pelican-on-a-bike/2026-dec-ds1214-local.html</a> · <a href="https://github.com/alejandro-ventures/pelican-on-a-bike" target="_blank" rel="noopener">https://github.com/alejandro-ventures/pelican-on-a-bike</a> · <a href="manifest.txt">archive manifest</a>.</p>
 <hr>
 <p><em>How this was made: DeepSeek-V4.1-Flash (local, 4× DGX Spark) generated; Muse Glimmer 1.5 30B (local, RTX 5090) gave the second opinion; cloud reviewers GPT-6.3 Astra (also led the Round 2 session) and GPT-6.2 Sol scored the frames. Human direction by Alejandro Rodriguez.</em></p>
@@ -397,17 +441,17 @@ footer .foot-note{max-width:76ch;margin:.9rem 0 0;color:var(--night-muted);font-
       <span>Built by Alejandro Rodriguez — ten+ years of regulated industry experience across operations, QA and regulatory. Runs a local home AI lab.</span>
       <span class="mono"><a href="https://alejandrorodriguez.ai" target="_blank" rel="noopener">alejandrorodriguez.ai</a> · <a href="https://github.com/alejandro-ventures/pelican-on-a-bike" target="_blank" rel="noopener">GitHub</a> · <a href="#blog">Blog:</a></span>
     </div>
-    <p class="foot-note">Code MIT · Three.js r160 MIT · no tracking. Run25 is a work in progress: one open MUST at t10 and scores below the reviewers' 4.5 bar are logged for the next pass.</p>
+    <p class="foot-note">Code MIT · Three.js r160 MIT · no tracking. Run25 is a work in progress. One open MUST at t10 and two scores below the reviewers' 4.5 bar are logged for the next pass.</p>
   </div>
 </footer>
 
 <script>
 (function(){
   var meta = {
-    "run4-baseline": {src:"demo/run4-baseline/pelican.run4.html", text:"run4 baseline — 34,149 B; 7/9 binary criteria (criteria 3 and 9 FAIL). The before-state."},
-    "run7": {src:"demo/run7/pelican.html", text:"run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2); the build published to the original share gallery. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p."},
-    "run12": {src:"demo/run12/pelican.html", text:"run12 — Astra PASS 4.6 / 4.5 / 4.5 / 4.5 / 4.5; Sol changes requested (lighting 4.4, detail 4.4, world blockiness 1.2); QA stopped; unpublished."},
-    "run25": {src:"demo/run25/pelican.html", text:"run25 — latest fork, 149,610 B. Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2; QA-A PASS (0 errors, 6.2 ms median, 109.5 mean fps, 118 calls / 977,740 tris); one open MUST at t10 x170–230 y375–445 (std 7.4 vs 12, green 2.8% vs 10%); not published."}
+    "run4-baseline": {src:"demo/run4-baseline/pelican.run4.html", text:"run4 baseline — 34,149 B. 7 of 9 binary criteria met; criteria 3 and 9 failed. This is where I started."},
+    "run7": {src:"demo/run7/pelican.html", text:"run7 — PASS (Astra 4.3 / 4.1 / 4.6 / 4.2 / 4.2). The first build I published. 0 errors, 6.1 ms median @720p, 9.6 ms @1080p."},
+    "run12": {src:"demo/run12/pelican.html", text:"run12 — Astra passed it: 4.6 / 4.5 / 4.5 / 4.5 / 4.5. Sol asked for changes (lighting 4.4, detail 4.4, world blockiness 1.2). QA stopped. Not published."},
+    "run25": {src:"demo/run25/pelican.html", text:"run25 — the current build, 149,610 B. Astra 4.7 / 4.6 / 4.5 / 4.4 / 4.2. QA-A passed it: 0 errors, 6.2 ms median, 109.5 mean fps, 118 calls / 977,740 tris. One open MUST at t10, box x170–230 y375–445 (std 7.4 vs 12; green 2.8% vs 10%). Not published."}
   };
   var frame = document.getElementById("demo");
   var dm = document.getElementById("demometa");
